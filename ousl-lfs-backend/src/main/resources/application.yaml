@@ -1,0 +1,49 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/ulfs?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:no-reply@ou.ac.lk}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+
+server:
+  port: 8080
+
+ulfs:
+  auth:
+    allowedDomains:
+      - "ousl.lk"
+      - "ou.ac.lk"
+    verificationLinkBase: ${FRONTEND_URL:http://localhost:3000}/verify-email
+    tokenTtlMinutes: 60
+    rateLimitPerIpPerHour: 100
+    minPasswordLength: 8
+    resetLinkBase: ${FRONTEND_URL:http://localhost:3000}/reset-password
+  jwt:
+    secret: ${JWT_SECRET:CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_32CHARS_MIN}
+    expMinutes: 120
+  lost:
+    uploadDir: uploads/lost-items
+  admin:
+    seedEmail: ${ADMIN_EMAIL:admin@ousl.lk}
+    seedPassword: ${ADMIN_PASSWORD:Admin@12345}
+    seedName: System Administrator
+
+app:
+  uploads:
+    dir: uploads
